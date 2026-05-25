@@ -1,0 +1,2331 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلاح - تحميل ألعاب الكمبيوتر مجاناً</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --accent: #00cec9;
+            --accent-glow: #00fff7;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121a;
+            --card-hover: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #00cec9);
+            --gradient-2: linear-gradient(135deg, #fd79a8, #6c5ce7);
+            --gradient-3: linear-gradient(180deg, rgba(108,92,231,0.15) 0%, transparent 100%);
+            --border-color: #2a2a3a;
+            --shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+        /* Animated Background */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.1;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: logoShine 3s infinite;
+        }
+
+        @keyframes logoShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: rgba(108, 92, 231, 0.15);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-search {
+            position: relative;
+        }
+
+        .nav-search input {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 45px 10px 20px;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            width: 260px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .nav-search input:focus {
+            border-color: var(--primary);
+            background: rgba(108, 92, 231, 0.08);
+            width: 320px;
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.2);
+        }
+
+        .nav-search input::placeholder { color: var(--text-secondary); }
+
+        .nav-search i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg-gradient {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 30%, rgba(0,206,201,0.08) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            color: white;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 450px;
+            height: 550px;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -3px; left: -3px;
+            right: -3px; bottom: -3px;
+            background: var(--gradient-1);
+            border-radius: 33px;
+            z-index: 1;
+            opacity: 0.5;
+            filter: blur(8px);
+        }
+
+        .hero-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(18, 18, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 20px;
+            z-index: 10;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card-1 {
+            top: 40px;
+            right: -30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .floating-card-1 .fc-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .floating-card-1 .fc-text span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .floating-card-1 .fc-text strong {
+            font-size: 16px;
+            color: white;
+        }
+
+        .floating-card-2 {
+            bottom: 60px;
+            left: -40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation-delay: 1s;
+        }
+
+        .floating-card-2 .fc-avatars {
+            display: flex;
+        }
+
+        .floating-card-2 .fc-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--card-bg);
+            margin-right: -10px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .floating-card-2 .fc-text span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .floating-card-2 .fc-text strong {
+            font-size: 15px;
+            color: #00ff88;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .section-title .emoji {
+            margin-left: 8px;
+        }
+
+        .section-link {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        .section-link:hover { color: var(--accent); }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--gradient-3);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.15);
+        }
+
+        .category-card:hover::before { opacity: 1; }
+
+        .category-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .category-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.15);
+        }
+
+        .game-card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .game-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover .game-card-image img {
+            transform: scale(1.1);
+        }
+
+        .game-card-image .game-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-free {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .badge-new {
+            background: rgba(253, 121, 168, 0.2);
+            color: #fd79a8;
+            border: 1px solid rgba(253, 121, 168, 0.3);
+        }
+
+        .badge-popular {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--primary-light);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
+
+        .game-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .game-rating i { color: #ffd700; font-size: 12px; }
+
+        .download-btn-overlay {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .download-btn-overlay:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.5);
+        }
+
+        .game-card-body {
+            padding: 20px;
+        }
+
+        .game-card-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .game-card-body .game-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .game-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .game-meta-item i { color: var(--primary-light); font-size: 14px; }
+
+        .game-platforms {
+            display: flex;
+            gap: 8px;
+        }
+
+        .game-platforms i {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Featured Game */
+        .featured-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at top right, rgba(108,92,231,0.1) 0%, transparent 60%);
+        }
+
+        .featured-image {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gradient-1);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .featured-content h2 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .featured-content p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .featured-info {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .featured-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .featured-info-item i { color: var(--accent); }
+
+        /* Search Results Modal */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            padding-top: 100px;
+        }
+
+        .search-modal.active { display: flex; }
+
+        .search-results-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .search-results-container h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .search-result-item {
+            display: flex;
+            gap: 16px;
+            padding: 14px;
+            border-radius: 14px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .search-result-item:hover { background: rgba(108,92,231,0.1); }
+
+        .search-result-item img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .search-result-info h4 { font-size: 16px; margin-bottom: 4px; }
+        .search-result-info p { font-size: 13px; color: var(--text-secondary); }
+
+        /* Download Modal */
+        .download-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .download-modal.active { display: flex; }
+
+        .download-modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-color);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover { background: rgba(255,0,0,0.2); border-color: #ff6b6b; }
+
+        .download-modal-content .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 24px;
+        }
+
+        .download-modal-content h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .download-modal-content .modal-game-name {
+            color: var(--primary-light);
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .download-progress {
+            background: rgba(255,255,255,0.06);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .download-progress-bar {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .download-status {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .download-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .download-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .download-link:hover {
+            background: rgba(108, 92, 231, 0.15);
+            border-color: var(--primary);
+        }
+
+        .download-link-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .download-link-info i {
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        .download-link-info span {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .download-link-info small {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .download-link-size {
+            font-weight: 700;
+            color: var(--primary-light);
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(0,206,201,0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108,92,231,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .newsletter-section p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: rgba(255,255,255,0.06);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(108,92,231,0.2);
+        }
+
+        .newsletter-form input::placeholder { color: var(--text-secondary); }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo { margin-bottom: 16px; }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 16px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--primary-light);
+            padding-right: 6px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            border: none;
+            color: white;
+            box-shadow: 0 8px 25px rgba(108,92,231,0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark-bg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 18px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 5000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .toast-success .toast-icon {
+            background: rgba(0,255,136,0.15);
+            color: #00ff88;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: rgba(108,92,231,0.15);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content { order: 2; }
+            .hero-image { order: 1; }
+
+            .hero h1 { font-size: 42px; }
+            .hero p { margin: 0 auto 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+
+            .hero-image-wrapper {
+                width: 350px;
+                height: 420px;
+            }
+
+            .floating-card-1 { right: -10px; }
+            .floating-card-2 { left: -10px; }
+
+            .featured-section {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-search { display: none; }
+            .mobile-toggle { display: block; }
+
+            .mobile-menu {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100%;
+                background: rgba(10,10,15,0.98);
+                backdrop-filter: blur(20px);
+                z-index: 999;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .mobile-menu.active { display: flex; }
+
+            .mobile-menu a {
+                color: white;
+                text-decoration: none;
+                font-size: 24px;
+                font-weight: 700;
+                padding: 12px 30px;
+                border-radius: 14px;
+                transition: background 0.3s;
+            }
+
+            .mobile-menu a:hover { background: rgba(108,92,231,0.2); }
+
+            .mobile-menu-close {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 30px;
+                cursor: pointer;
+            }
+
+            .hero h1 { font-size: 32px; }
+            .hero-image-wrapper { width: 280px; height: 340px; }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social { justify-content: center; }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-section { padding: 40px 24px; }
+
+            .hero-stats { gap: 24px; }
+
+            .featured-section { padding: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 { font-size: 28px; }
+            .hero-image-wrapper { width: 240px; height: 300px; }
+        }
+
+        /* Animations on scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loading-text">جاري تحميل صلاح...</div>
+    </div>
+
+    <!-- Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">S</div>
+                <span class="logo-text">صلاح</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#games">الألعاب</a></li>
+                <li><a href="#categories">الأقسام</a></li>
+                <li><a href="#featured">المميزة</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-search">
+                <input type="text" placeholder="ابحث عن لعبة..." id="searchInput">
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#" onclick="closeMobile()">الرئيسية</a>
+        <a href="#games" onclick="closeMobile()">الألعاب</a>
+        <a href="#categories" onclick="closeMobile()">الأقسام</a>
+        <a href="#featured" onclick="closeMobile()">المميزة</a>
+        <a href="#contact" onclick="closeMobile()">تواصل معنا</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-container">
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=750&fit=crop&crop=face" alt="صلاح - موقع تحميل الألعاب">
+                    <div class="floating-card floating-card-1">
+                        <div class="fc-icon"><i class="fas fa-gamepad"></i></div>
+                        <div class="fc-text">
+                            <span>أكثر من</span>
+                            <strong>2,500+ لعبة</strong>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="fc-avatars">
+                            <div class="fc-avatar"></div>
+                            <div class="fc-avatar">🏆</div>
+                            <div class="fc-avatar">⭐</div>
+                        </div>
+                        <div class="fc-text">
+                            <span>مستخدم فعال الآن</span>
+                            <strong>1,247 لاعب</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    متاح الآن - مجاناً 100%
+                </div>
+                <h1>حمّل ألعاب الكمبيوتر <span class="highlight">مجاناً</span> من صلاح</h1>
+                <p>أكبر منصة عربية لتحميل ألعاب الكمبيوتر مجاناً. آلاف الألعاب المحدثة والروابط المباشرة والسريعة. استمتع بأفضل تجربة لعب!</p>
+                <div class="hero-buttons">
+                    <a href="#games" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        تصفح الألعاب
+                    </a>
+                    <a href="#featured" class="btn btn-secondary">
+                        <i class="fas fa-star"></i>
+                        الألعاب المميزة
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="counter1">0</div>
+                        <div class="stat-label">لعبة متاحة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="counter2">0</div>
+                        <div class="stat-label">تحميل يومياً</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="counter3">0</div>
+                        <div class="stat-label">مستخدم نشط</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+        <div class="section-container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">تصفح الأقسام <span class="emoji">🎯</span></h2>
+                <a href="#" class="section-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="categories-grid fade-up">
+                <div class="category-card" onclick="filterGames('action')">
+                    <span class="category-icon">⚔️</span>
+                    <div class="category-name">أكشن</div>
+                    <div class="category-count">456 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('adventure')">
+                    <span class="category-icon">🗺️</span>
+                    <div class="category-name">مغامرات</div>
+                    <div class="category-count">320 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('racing')">
+                    <span class="category-icon">🏎️</span>
+                    <div class="category-name">سباقات</div>
+                    <div class="category-count">187 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('sports')">
+                    <span class="category-icon">⚽</span>
+                    <div class="category-name">رياضة</div>
+                    <div class="category-count">245 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('strategy')">
+                    <span class="category-icon">🧠</span>
+                    <div class="category-name">استراتيجية</div>
+                    <div class="category-count">198 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('horror')">
+                    <span class="category-icon">👻</span>
+                    <div class="category-name">رعب</div>
+                    <div class="category-count">124 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('simulation')">
+                    <span class="category-icon">🏗️</span>
+                    <div class="category-name">محاكاة</div>
+                    <div class="category-count">156 لعبة</div>
+                </div>
+                <div class="category-card" onclick="filterGames('rpg')">
+                    <span class="category-icon"></span>
+                    <div class="category-name">RPG</div>
+                    <div class="category-count">210 لعبة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="section" id="games">
+        <div class="section-container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">أحدث الألعاب <span class="emoji">🔥</span></h2>
+                <a href="#" class="section-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="filter-tabs fade-up">
+                <button class="filter-tab active" onclick="filterGames('all')">الكل</button>
+                <button class="filter-tab" onclick="filterGames('action')">أكشن</button>
+                <button class="filter-tab" onclick="filterGames('adventure')">مغامرات</button>
+                <button class="filter-tab" onclick="filterGames('racing')">سباقات</button>
+                <button class="filter-tab" onclick="filterGames('sports')">رياضة</button>
+                <button class="filter-tab" onclick="filterGames('strategy')">استراتيجية</button>
+                <button class="filter-tab" onclick="filterGames('horror')">رعب</button>
+            </div>
+            <div class="games-grid fade-up" id="gamesGrid">
+                <!-- Games will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Game -->
+    <section class="section" id="featured">
+        <div class="section-container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">لعبة الأسبوع <span class="emoji">⭐</span></h2>
+            </div>
+            <div class="featured-section fade-up">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=400&fit=crop" alt="GTA VI">
+                </div>
+                <div class="featured-content">
+                    <div class="featured-tag">
+                        <i class="fas fa-crown"></i>
+                        لعبة الأسبوع
+                    </div>
+                    <h2>Grand Theft Auto VI</h2>
+                    <p>استعد للعودة إلى عالم الجريمة المفتوح في أحدث إصدار من سلسلة GTA الشهيرة. عالم ضخم مليء بالمغامرات والأكشن والمهام المثيرة.</p>
+                    <div class="featured-info">
+                        <div class="featured-info-item">
+                            <i class="fas fa-hdd"></i>
+                            <span>150 GB</span>
+                        </div>
+                        <div class="featured-info-item">
+                            <i class="fas fa-star"></i>
+                            <span>4.9 / 5.0</span>
+                        </div>
+                        <div class="featured-info-item">
+                            <i class="fas fa-download"></i>
+                            <span>850K تحميل</span>
+                        </div>
+                        <div class="featured-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openDownloadModal('GTA VI')">
+                        <i class="fas fa-download"></i>
+                        تحميل مجاني
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Games -->
+    <section class="section">
+        <div class="section-container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">الألعاب الشائعة <span class="emoji"></span></h2>
+                <a href="#" class="section-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="games-grid fade-up" id="popularGamesGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" id="contact">
+        <div class="section-container">
+            <div class="newsletter-section fade-up">
+                <h2>📬 اشترك في النشرة البريدية</h2>
+                <p>احصل على أحدث الألعاب والتحديثات مباشرة في بريدك الإلكتروني</p>
+                <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني..." required>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        اشترك
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">S</div>
+                        <span class="logo-text">صلاح</span>
+                    </a>
+                    <p>أكبر منصة عربية لتحميل ألعاب الكمبيوتر مجاناً. نقدم لك أفضل الألعاب المحدثة بروابط سريعة ومباشرة.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#games">الألعاب</a></li>
+                        <li><a href="#categories">الأقسام</a></li>
+                        <li><a href="#featured">المميزة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>الأقسام</h4>
+                    <ul>
+                        <li><a href="#">ألعاب أكشن</a></li>
+                        <li><a href="#">ألعاب مغامرات</a></li>
+                        <li><a href="#">ألعاب سباقات</a></li>
+                        <li><a href="#">ألعاب رياضة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 صلاح - جميع الحقوق محفوظة | صنع بـ ❤️ للاعبين العرب</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Download Modal -->
+    <div class="download-modal" id="downloadModal">
+        <div class="download-modal-content">
+            <button class="modal-close" onclick="closeDownloadModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <h2>تحميل اللعبة</h2>
+            <p class="modal-game-name" id="modalGameName">اسم اللعبة</p>
+            <div class="download-progress">
+                <div class="download-progress-bar" id="progressBar"></div>
+            </div>
+            <p class="download-status" id="downloadStatus">جاري تجهيز روابط التحميل...</p>
+            <div class="download-links" id="downloadLinks" style="display:none;">
+                <a class="download-link" href="#" onclick="showToast('بدأ التحميل!'); return false;">
+                    <div class="download-link-info">
+                        <i class="fas fa-server"></i>
+                        <div>
+                            <span>الخادم 1 - سريع</span>
+                            <small>Google Drive</small>
+                        </div>
+                    </div>
+                    <span class="download-link-size">25.4 GB</span>
+                </a>
+                <a class="download-link" href="#" onclick="showToast('بدأ التحميل!'); return false;">
+                    <div class="download-link-info">
+                        <i class="fas fa-cloud"></i>
+                        <div>
+                            <span>الخادم 2 - بديل</span>
+                            <small>Mega.nz</small>
+                        </div>
+                    </div>
+                    <span class="download-link-size">25.4 GB</span>
+                </a>
+                <a class="download-link" href="#" onclick="showToast('بدأ التحميل!'); return false;">
+                    <div class="download-link-info">
+                        <i class="fas fa-link"></i>
+                        <div>
+                            <span>الخادم 3 - Torrent</span>
+                            <small>تحميل تورنت</small>
+                        </div>
+                    </div>
+                    <span class="download-link-size">25.4 GB</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-results-container" id="searchResults">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast toast-success" id="toast">
+        <div class="toast-icon"><i class="fas fa-check"></i></div>
+        <span class="toast-message" id="toastMessage">تمت العملية بنجاح!</span>
+    </div>
+
+    <script>
+        // Games Data
+        const games = [
+            {
+                name: "Red Dead Redemption 2",
+                desc: "عالم مفتوح ضخم في غرب أمريكا المتوحش. مغامرة ملحمية مع قصص مؤثرة ورسوم مذهلة.",
+                category: "adventure",
+                badge: "popular",
+                badgeText: "الأكثر شعبية",
+                rating: 4.9,
+                size: "150 GB",
+                downloads: "1.2M",
+                image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Cyberpunk 2077",
+                desc: "عالم مستقبلي مذهل في مدينة Night City. استكشف عالماً مليئاً بالتكنولوجيا والمغامرات.",
+                category: "action",
+                badge: "new",
+                badgeText: "جديد",
+                rating: 4.7,
+                size: "70 GB",
+                downloads: "980K",
+                image: "https://images.unsplash.com/photo-1552820728-8b83bb6b2b28?w=500&h=300&fit=crop"
+            },
+            {
+                name: "FIFA 25",
+                desc: "أحدث إصدار من سلسلة فيفا. تجربة كرة قدم واقعية مع تحسينات في الجرافيكس والذكاء الاصطناعي.",
+                category: "sports",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.5,
+                size: "45 GB",
+                downloads: "2.1M",
+                image: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Need for Speed Unbound",
+                desc: "سباقات شوارع مثيرة مع تخصيص سيارات لا نهائي. تجول في مدينة مفتوحة مليئة بالتحديات.",
+                category: "racing",
+                badge: "new",
+                badgeText: "جديد",
+                rating: 4.6,
+                size: "35 GB",
+                downloads: "750K",
+                image: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Resident Evil Village",
+                desc: "رحلة رعب مرعبة في قرية غامضة. واجه مخلوقات مرعبة واكشف أسرار القرية المظلمة.",
+                category: "horror",
+                badge: "popular",
+                badgeText: "الأكثر شعبية",
+                rating: 4.8,
+                size: "28 GB",
+                downloads: "680K",
+                image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Age of Empires IV",
+                desc: "ابني إمبراطوريتك وقُد حضارتك عبر التاريخ._strategy لعبة استراتيجية ملحمية.",
+                category: "strategy",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.4,
+                size: "50 GB",
+                downloads: "520K",
+                image: "https://images.unsplash.com/photo-1612034705853-b23e3213e142?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Call of Duty: Modern Warfare III",
+                desc: "أكشن عسكري مكثف مع حملة قصة مثيرة وأونلاين تنافسي. أفضل تجربة تصويب.",
+                category: "action",
+                badge: "popular",
+                badgeText: "الأكثر شعبية",
+                rating: 4.7,
+                size: "80 GB",
+                downloads: "1.8M",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&h=300&fit=crop"
+            },
+            {
+                name: "The Witcher 4",
+                desc: "مغامرة RPG ملحمية في عالم خيالي واسع. طارد الوحوش واكتشف أسرار العالم.",
+                category: "rpg",
+                badge: "new",
+                badgeText: "جديد",
+                rating: 4.9,
+                size: "90 GB",
+                downloads: "430K",
+                image: "https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Forza Horizon 5",
+                desc: "سباقات مجانية في عالم مكسيكي مفتوح. سيارات مذهلة وتجربة قيادة لا مثيل لها.",
+                category: "racing",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.8,
+                size: "110 GB",
+                downloads: "1.5M",
+                image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&h=300&fit=crop"
+            }
+        ];
+
+        const popularGames = [
+            {
+                name: "Minecraft",
+                desc: "ابنِ عالمك الخاص في لعبة البقاء والإبداع الأشهر في العالم. إبداع بلا حدود!",
+                category: "simulation",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.9,
+                size: "1 GB",
+                downloads: "5M",
+                image: "https://images.unsplash.com/photo-1587573089734-09cb69c0f2b4?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Fortnite",
+                desc: "باتل رويال ملحمية مع بناء وتخصيص. تنافس مع أصدقائك في معارك مثيرة.",
+                category: "action",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.6,
+                size: "30 GB",
+                downloads: "10M",
+                image: "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=500&h=300&fit=crop"
+            },
+            {
+                name: "Valorant",
+                desc: "تكتيكية تصويب 5v5 مع شخصيات فريدة. دقة التصويب تقرر مصير المعركة.",
+                category: "action",
+                badge: "free",
+                badgeText: "مجاني",
+                rating: 4.7,
+                size: "22 GB",
+                downloads: "8M",
+                image: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=500&h=300&fit=crop"
+            }
+        ];
+
+        // Render game cards
+        function renderGameCard(game, index) {
+            const badgeClass = game.badge === 'free' ? 'badge-free' : game.badge === 'new' ? 'badge-new' : 'badge-popular';
+            return `
+                <div class="game-card" data-category="${game.category}" onclick="openDownloadModal('${game.name}')">
+                    <div class="game-card-image">
+                        <img src="${game.image}" alt="${game.name}" loading="lazy">
+                        <span class="game-badge ${badgeClass}">${game.badgeText}</span>
+                        <div class="game-card-overlay">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                ${game.rating}
+                            </div>
+                            <button class="download-btn-overlay" onclick="event.stopPropagation(); openDownloadModal('${game.name}')">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="game-card-body">
+                        <h3>${game.name}</h3>
+                        <p class="game-desc">${game.desc}</p>
+                        <div class="game-meta">
+                            <div class="game-meta-item">
+                                <i class="fas fa-hdd"></i>
+                                ${game.size}
+                            </div>
+                            <div class="game-meta-item">
+                                <i class="fas fa-download"></i>
+                                ${game.downloads}
+                            </div>
+                            <div class="game-platforms">
+                                <i class="fab fa-windows"></i>
+                                <i class="fab fa-steam"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('gamesGrid');
+            const filtered = filter === 'all' ? games : games.filter(g => g.category === filter);
+            grid.innerHTML = filtered.map((g, i) => renderGameCard(g, i)).join('');
+        }
+
+        function renderPopularGames() {
+            const grid = document.getElementById('popularGamesGrid');
+            grid.innerHTML = popularGames.map((g, i) => renderGameCard(g, i)).join('');
+        }
+
+        // Initial render
+        renderGames();
+        renderPopularGames();
+
+        // Filter games
+        function filterGames(category) {
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.textContent.trim() === getCategoryName(category) || (category === 'all' && tab.textContent.trim() === 'الكل'));
+            });
+            renderGames(category);
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                all: 'الكل',
+                action: 'أكشن',
+                adventure: 'مغامرات',
+                racing: 'سباقات',
+                sports: 'رياضة',
+                strategy: 'استراتيجية',
+                horror: 'رعب',
+                simulation: 'محاكاة',
+                rpg: 'RPG'
+            };
+            return names[cat] || cat;
+        }
+
+        // Download Modal
+        function openDownloadModal(gameName) {
+            const modal = document.getElementById('downloadModal');
+            document.getElementById('modalGameName').textContent = gameName;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Simulate loading
+            const progressBar = document.getElementById('progressBar');
+            const status = document.getElementById('downloadStatus');
+            const links = document.getElementById('downloadLinks');
+
+            progressBar.style.width = '0%';
+            links.style.display = 'none';
+            status.textContent = 'جاري تجهيز روابط التحميل...';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    status.textContent = '✅ الروابط جاهزة! اختر الخادم المناسب';
+                    links.style.display = 'flex';
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+
+        function closeDownloadModal() {
+            document.getElementById('downloadModal').classList.remove('active');
+            document.body.style.overflow = '';
+            clearInterval(window.downloadInterval);
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('downloadModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDownloadModal();
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchModal = document.getElementById('searchModal');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (query.length < 1) {
+                searchModal.classList.remove('active');
+                return;
+            }
+
+            const allGames = [...games, ...popularGames];
+            const results = allGames.filter(g =>
+                g.name.toLowerCase().includes(query.toLowerCase()) ||
+                g.desc.includes(query) ||
+                g.category.includes(query)
+            );
+
+            const container = document.getElementById('searchResults');
+            if (results.length > 0) {
+                container.innerHTML = `
+                    <h3>نتائج البحث عن "${query}" (${results.length} نتيجة)</h3>
+                    ${results.map(g => `
+                        <div class="search-result-item" onclick="openDownloadModal('${g.name}'); closeSearchModal();">
+                            <img src="${g.image}" alt="${g.name}">
+                            <div class="search-result-info">
+                                <h4>${g.name}</h4>
+                                <p>${g.desc.substring(0, 80)}...</p>
+                                <p style="color: var(--primary-light); font-size:12px;">⭐ ${g.rating} | ${g.size}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+            } else {
+                container.innerHTML = `
+                    <h3>لا توجد نتائج لـ "${query}"</h3>
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">جرب البحث بكلمة مختلفة</p>
+                `;
+            }
+            searchModal.classList.add('active');
+        });
+
+        function closeSearchModal() {
+            searchModal.classList.remove('active');
+        }
+
+        searchModal.addEventListener('click', function(e) {
+            if (e.target === this) closeSearchModal();
+        });
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileClose = document.getElementById('mobileClose');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        mobileClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        function closeMobile() {
+            mobileMenu.classList.remove('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Counter Animation
+        function animateCounter(elementId, target, suffix = '') {
+            const el = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 30);
+        }
+
+        // Start counters when visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('counter1', 2500, '+');
+                    animateCounter('counter2', 15000, '+');
+                    animateCounter('counter3', 50000, '+');
+                    observer.disconnect();
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) observer.observe(statsSection);
+
+        // Fade up animation on scroll
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            fadeObserver.observe(el);
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Newsletter subscribe
+        function handleSubscribe(e) {
+            e.preventDefault();
+            showToast('تم الاشتراك بنجاح! ');
+            e.target.reset();
+        }
+
+        // Create background particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1200);
+        });
+
+        // Keyboard shortcut for search
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDownloadModal();
+                closeSearchModal();
+                closeMobile();
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
